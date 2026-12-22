@@ -106,12 +106,20 @@ For production, use HTTPS, set a strong `SESSION_SECRET`, configure the app behi
 Create an empty repository on GitHub, then run these commands from this folder:
 
 ```bash
+## Push to GitHub
+
+Create an empty repository on GitHub, then run these commands from this folder:
+
+```bash
 git init
 git add .
 git commit -m "Build secure user authentication app"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 git push -u origin main
+```
+
+Do not commit `.env`, database files, or `node_modules`.
 ```
 
 Do not commit `.env`, database files, or `node_modules`.
