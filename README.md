@@ -73,7 +73,16 @@ secure-user-authentication/
 ├── .gitignore
 └── package.json
 ```
+## Screenshots
 
+### Registration Page
+![Registration Page](screenshots/register.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 ## Routes
 
 | Method | Route | Purpose |
