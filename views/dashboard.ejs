@@ -1,0 +1,45 @@
+<%- include("partials/head", { title }) %>
+<main class="dashboard">
+  <div class="dashboard-heading">
+    <div>
+      <div class="eyebrow dark-eyebrow"><span class="eyebrow-dot"></span> YOUR NORTHSTAR</div>
+      <h1>You're in, <span><%= currentUser.name.split(" ")[0] %>.</span></h1>
+      <p>This is your private dashboard. Your sign-in session is active.</p>
+    </div>
+    <form method="post" action="/logout">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="secondary-button" type="submit">Sign out <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+  <% if (notice) { %><div class="notice <%= notice.type %> dashboard-notice"><%= notice.message %></div><% } %>
+  <section class="welcome-card">
+    <div class="welcome-copy">
+      <span class="card-kicker">ACCOUNT OVERVIEW</span>
+      <h2>Your space is ready.</h2>
+      <p>You have successfully authenticated. Pages behind this route are only available while you are signed in.</p>
+    </div>
+    <div class="welcome-symbol" aria-hidden="true">✦</div>
+  </section>
+  <section class="details-grid">
+    <article class="detail-card">
+      <span class="detail-icon">◎</span>
+      <span class="detail-label">ACCOUNT NAME</span>
+      <strong><%= currentUser.name %></strong>
+      <small>Your profile name</small>
+    </article>
+    <article class="detail-card">
+      <span class="detail-icon">@</span>
+      <span class="detail-label">EMAIL ADDRESS</span>
+      <strong class="email-value"><%= currentUser.email %></strong>
+      <small>Your sign-in email</small>
+    </article>
+    <article class="detail-card">
+      <span class="detail-icon">✓</span>
+      <span class="detail-label">SESSION STATUS</span>
+      <strong><span class="status-dot"></span> Authenticated</strong>
+      <small>Protected route access granted</small>
+    </article>
+  </section>
+  <p class="dashboard-footnote">This dashboard is an example protected page. Sign out to end your session.</p>
+</main>
+<%- include("partials/foot") %>

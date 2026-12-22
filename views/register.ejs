@@ -1,0 +1,41 @@
+<%- include("partials/head", { title }) %>
+<main class="auth-layout">
+  <section class="intro-panel">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> A FRESH START</div>
+    <h1>Make room<br>for <span>what's next.</span></h1>
+    <p>Create your account and get a secure space that's yours from day one.</p>
+    <div class="orbit-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="orbit-core"><span>✦</span></div><i class="spark spark-one"></i><i class="spark spark-two"></i>
+    </div>
+    <div class="panel-caption">Small steps. Clear direction.</div>
+  </section>
+  <section class="form-panel">
+    <div class="form-wrap">
+      <div class="form-heading">
+        <span class="mobile-kicker">NORTHSTAR ACCOUNT</span>
+        <h2>Create your account</h2>
+        <p>It only takes a minute to get started.</p>
+      </div>
+      <% if (notice) { %><div class="notice <%= notice.type %>"><%= notice.message %></div><% } %>
+      <% if (errors.length) { %><div class="alert" role="alert"><% errors.forEach(error => { %><p><%= error %></p><% }) %></div><% } %>
+      <form method="post" action="/register" class="auth-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" value="<%= values.name || '' %>" required minlength="2" maxlength="60">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="<%= values.email || '' %>" required maxlength="254">
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" maxlength="72">
+          <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password">Show</button>
+        </div>
+        <p class="field-hint">Use at least 8 characters. A longer passphrase is even better.</p>
+        <button class="primary-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="switch-copy">Already have an account? <a href="/login">Sign in</a></p>
+      <p class="security-note"><span aria-hidden="true">⌑</span> Your password is stored as a one-way hash.</p>
+    </div>
+  </section>
+</main>
+<%- include("partials/foot") %>

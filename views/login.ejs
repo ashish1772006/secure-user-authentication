@@ -1,0 +1,38 @@
+<%- include("partials/head", { title }) %>
+<main class="auth-layout">
+  <section class="intro-panel">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE, YOUR PACE</div>
+    <h1>Good to have<br>you <span>back.</span></h1>
+    <p>Sign in to pick up where you left off. Your account is waiting.</p>
+    <div class="orbit-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="orbit-core"><span>✦</span></div><i class="spark spark-one"></i><i class="spark spark-two"></i>
+    </div>
+    <div class="panel-caption">A calmer way to get things done.</div>
+  </section>
+  <section class="form-panel">
+    <div class="form-wrap">
+      <div class="form-heading">
+        <span class="mobile-kicker">NORTHSTAR ACCOUNT</span>
+        <h2>Welcome back</h2>
+        <p>Enter your details to sign in to your account.</p>
+      </div>
+      <% if (notice) { %><div class="notice <%= notice.type %>"><%= notice.message %></div><% } %>
+      <% if (errors.length) { %><div class="alert" role="alert"><% errors.forEach(error => { %><p><%= error %></p><% }) %></div><% } %>
+      <form method="post" action="/login" class="auth-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="<%= values.email || '' %>" required maxlength="254">
+        <div class="label-row"><label for="password">Password</label></div>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password">Show</button>
+        </div>
+        <button class="primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="switch-copy">New around here? <a href="/register">Create an account</a></p>
+      <p class="security-note"><span aria-hidden="true">⌑</span> Your session is protected with secure cookies.</p>
+    </div>
+  </section>
+</main>
+<%- include("partials/foot") %>
