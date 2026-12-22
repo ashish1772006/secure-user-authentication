@@ -81,8 +81,10 @@ secure-user-authentication/
 ### Login Page
 ![Login Page](screenshots/login.png)
 
+
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
+
 ## Routes
 
 | Method | Route | Purpose |
